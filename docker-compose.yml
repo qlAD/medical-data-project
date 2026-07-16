@@ -1,0 +1,34 @@
+services:
+  medical-website:
+    build: ./medical-website
+    ports:
+      - "3000:3000"
+    environment:
+      - JWT_SECRET=${JWT_SECRET:-change-me-in-production}
+      - NODE_ENV=production
+    volumes:
+      # 挂载预初始化的 medical.db（通过 scripts/seed.mjs 脚本生成）
+      - ./medical-website/data/medical.db:/app/data/medical.db:ro
+      - ./medical-website/data/users.db:/app/data/users.db
+    restart: unless-stopped
+
+  data-pipeline:
+    build: ./data-pipeline
+    ports:
+      - "8080:8080"
+    environment:
+      - PIPELINE_USERNAME=${PIPELINE_USERNAME:-}
+      - PIPELINE_PASSWORD=${PIPELINE_PASSWORD:-}
+      - PIPELINE_BASE_URL=http://medical-website:3000
+    volumes:
+      - pipeline-data:/app/data/output
+    restart: unless-stopped
+
+  data-pipeline-frontend:
+    build: ./data-pipeline-frontend
+    ports:
+      - "5173:80"
+    restart: unless-stopped
+
+volumes:
+  pipeline-data:

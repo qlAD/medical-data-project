@@ -1,0 +1,98 @@
+### 健康检查
+GET http://localhost:8080/api/pipeline/health
+
+### 启动数据管道（爬虫 → 数据转换 → 存储）
+POST http://localhost:8080/api/pipeline/crawl
+
+### 查询任务状态
+GET http://localhost:8080/api/pipeline/crawl/{{taskId}}
+
+### 疾病统计信息
+GET http://localhost:8080/api/pipeline/stats/disease
+
+### 药品统计信息
+GET http://localhost:8080/api/pipeline/stats/drug
+
+### 医院统计信息
+GET http://localhost:8080/api/pipeline/stats/hospital
+
+### 疾病图表0 - 柱状图：科室分布
+GET http://localhost:8080/api/pipeline/chart/disease/0
+
+### 疾病图表1 - 横向柱状图：亚科室占比
+GET http://localhost:8080/api/pipeline/chart/disease/1
+
+### 疾病图表2 - 饼图：症状关键词频次Top30
+GET http://localhost:8080/api/pipeline/chart/disease/2
+
+### 疾病图表3 - 环形图：治疗方式占比
+GET http://localhost:8080/api/pipeline/chart/disease/3
+
+### 疾病图表4 - 折线图：医保状况趋势
+GET http://localhost:8080/api/pipeline/chart/disease/4
+
+### 疾病图表5 - 面积图：治愈率区间分布
+GET http://localhost:8080/api/pipeline/chart/disease/5
+
+### 药品图表0 - 柱状图：医保等级分布
+GET http://localhost:8080/api/pipeline/chart/drug/0
+
+### 药品图表1 - 横向柱状图：剂型分布
+GET http://localhost:8080/api/pipeline/chart/drug/1
+
+### 药品图表2 - 饼图：中药与西药占比
+GET http://localhost:8080/api/pipeline/chart/drug/2
+
+### 药品图表3 - 环形图：注射类与非注射类占比
+GET http://localhost:8080/api/pipeline/chart/drug/3
+
+### 药品图表4 - 折线图：生产厂家分布
+GET http://localhost:8080/api/pipeline/chart/drug/4
+
+### 药品图表5 - 面积图：医保类别分布
+GET http://localhost:8080/api/pipeline/chart/drug/5
+
+### 医院图表0 - 柱状图：医院等级分布
+GET http://localhost:8080/api/pipeline/chart/hospital/0
+
+### 医院图表1 - 横向柱状图：医院类型分布
+GET http://localhost:8080/api/pipeline/chart/hospital/1
+
+### 医院图表2 - 饼图：省份分布
+GET http://localhost:8080/api/pipeline/chart/hospital/2
+
+### 医院图表3 - 环形图：三甲与非三甲医院占比
+GET http://localhost:8080/api/pipeline/chart/hospital/3
+
+### 医院图表4 - 折线图：重点科室占比
+GET http://localhost:8080/api/pipeline/chart/hospital/4
+
+### 医院图表5 - 面积图：教学医院分布
+GET http://localhost:8080/api/pipeline/chart/hospital/5
+
+### 导出疾病数据 Excel
+GET http://localhost:8080/api/pipeline/export/disease/xlsx
+
+### 导出疾病数据 CSV
+GET http://localhost:8080/api/pipeline/export/disease/csv
+
+### 导出药品数据 Excel
+GET http://localhost:8080/api/pipeline/export/drug/xlsx
+
+### 导出药品数据 CSV
+GET http://localhost:8080/api/pipeline/export/drug/csv
+
+### 导出医院数据 Excel
+GET http://localhost:8080/api/pipeline/export/hospital/xlsx
+
+### 导出医院数据 CSV
+GET http://localhost:8080/api/pipeline/export/hospital/csv
+
+### 无效实体数据统计
+GET http://localhost:8080/api/pipeline/stats/unknown
+
+### 非法图表索引测试
+GET http://localhost:8080/api/pipeline/chart/disease/99
+
+### 非法导出格式测试
+GET http://localhost:8080/api/pipeline/export/disease/pdf

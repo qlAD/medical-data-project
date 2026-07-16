@@ -1,0 +1,70 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  data-pipeline:
+    name: data-pipeline (Java)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: data-pipeline
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      - run: ./mvnw -B verify
+
+  data-pipeline-frontend:
+    name: data-pipeline-frontend (React)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: data-pipeline-frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: data-pipeline-frontend/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run build
+      - run: npm test
+
+  medical-website:
+    name: medical-website (Next.js)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: medical-website
+    env:
+      JWT_SECRET: ${{ secrets.JWT_SECRET || 'ci-unit-test-secret' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: medical-website/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test
+      # Seed a minimal database for build + E2E tests, then clean up.
+      - name: Seed test database
+        run: |
+          SEED_DATA_DIR=data/src node scripts/seed.mjs
+      - run: npm run build
+      - name: Start server for E2E
+        run: |
+          npm start &
+          npx wait-on http://localhost:3000
+      - run: npm run test:e2e
